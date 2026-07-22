@@ -1,0 +1,77 @@
+/* 
+   =============================================================================
+   FICHIER : app/Views/encadrant/encadrant.css (MODULE ENCADRANT)
+   =============================================================================
+   CE QUE FAIT CE FICHIER :
+   - Styles pour les chefs de projet / encadrants.
+   - Validation des absences et suivi de l'équipe.
+
+   OÙ EST-IL UTILISÉ ?
+   - Quand vous voyez vos stagiaires en tant qu'encadrant.
+   =============================================================================
+*/
+/* ===========================
+   CSS SPÉCIFIQUE - ENCADRANT
+=========================== */
+
+/* Stats Grid (Grille des chiffres du haut) */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Colonnes automatiques selon l'écran. */
+    gap: 1rem;                     /* Espace entre les carrés. */
+    margin-bottom: 1.5rem;
+}
+
+/* Carte de Statistique individuelle */
+.stat-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+    display: flex;                 /* Aligne l'icône et le texte côte à côte. */
+    align-items: center;
+    gap: 1rem;
+    transition: box-shadow .2s, transform .2s;
+}
+
+.stat-icon {
+    width: 48px;                   /* Taille du rond de l'icône. */
+    height: 48px;
+    border-radius: 12px;           /* Coins arrondis (12px) de l'icône. */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+
+.stat-icon.blue  { background: #e0f2f1; color: #009688; } /* Changé en Sarcelle (Teal) */
+.stat-icon.green { background: var(--success-light); color: var(--success); }
+.stat-icon.red   { background: var(--danger-light);  color: var(--danger);  }
+.stat-icon.yellow { background: var(--warning-light); color: var(--warning); }
+.stat-icon.purple { background: #f1f8e9; color: #689f38; } /* Changé en Vert clair */
+
+
+.stat-info { min-width: 0; }
+
+.stat-value {
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--text);
+}
+
+.stat-label {
+    font-size: .8rem;
+    color: var(--text-muted);
+    margin-top: .2rem;
+}
+
+/* Encadrant Responsive */
+@media (max-width: 480px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}

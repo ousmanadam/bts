@@ -1,0 +1,48 @@
+/* 
+   =============================================================================
+   FICHIER : pages/stagiaire/stagiaire.css (STAGIAIRE - VERSION LEGACY)
+   =============================================================================
+   CE QUE FAIT CE FICHIER :
+   - Styles pour les anciennes pages Stagiaire (dossier pages/).
+   - Assure la cohérence visuelle sur les vieux fichiers.
+   =============================================================================
+*/
+/* ===========================
+   CSS SPÉCIFIQUE - STAGIAIRE
+=========================== */
+
+/* Pointage Cards (Les cartes pour pointer Arrivée/Départ) */
+.pointage-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 colonnes égales côte à côte. */
+    gap: 1rem;                     /* Espace entre les deux cartes. */
+    margin-top: 1rem;
+}
+
+.pointage-card {
+    background: var(--bg);
+    border-radius: var(--radius);  /* Arrondi défini dans style.css. */
+    padding: 1.75rem;              /* Espace à l'intérieur de la carte. */
+    text-align: center;
+    border: 2px solid transparent;
+    transition: border-color .2s;
+}
+
+/* Quand le pointage est déjà fait (Cadre vert) */
+.pointage-card.done {
+    border-color: var(--success);
+    background: var(--success-light);
+}
+
+.pointage-time {
+    font-size: 2.5rem;             /* Grosse taille pour l'heure. */
+    font-weight: 800;              /* Texte très gras. */
+    color: var(--success);         /* Couleur verte par défaut (Arrivée). */
+    line-height: 1;
+    margin-bottom: .5rem;
+}
+
+/* Heure en ROUGE pour le départ */
+.pointage-time.depart {
+    color: var(--danger);
+}

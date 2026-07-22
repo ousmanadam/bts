@@ -1,0 +1,101 @@
+/* 
+   =============================================================================
+   FICHIER : app/Views/stagiaire/stagiaire.css (MODULE STAGIAIRE)
+   =============================================================================
+   CE QUE FAIT CE FICHIER :
+   - Styles pour l'espace des stagiaires.
+   - Les cartes de pointage (Entrée/Sortie) et l'historique des présences.
+
+   OÙ EST-IL UTILISÉ ?
+   - Quand vous êtes connecté en tant que Stagiaire.
+   =============================================================================
+*/
+/* ===========================
+   CSS SPÉCIFIQUE - STAGIAIRE
+=========================== */
+
+/* Nouveau Pointage en Ligne (Style Pastilles) */
+.pointage-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+}
+
+.pointage-pill {
+    flex: 1;
+    min-width: 200px;
+}
+
+.pill-content {
+    background: #f1f5f9;
+    border: 1.5px solid #e2e8f0;
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--radius-sm); /* Réduit au lieu de 50px */
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #475569;
+}
+
+.pill-content.disabled {
+    background: #f8fafc;
+    border-color: #f1f5f9;
+    color: #94a3b8;
+    opacity: 0.7;
+}
+
+.is-done .pill-content {
+    background: #ecfdf5;
+    border-color: #10b981;
+    color: #047857;
+}
+
+.is-done-danger .pill-content {
+    background: #fef2f2;
+    border-color: #ef4444;
+    color: #b91c1c;
+}
+
+/* Boutons en forme de pastille */
+.btn-pill-action {
+    width: 100%;
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--radius-sm); /* Réduit au lieu de 50px */
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-pill-action.success {
+    background: var(--success);
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(16, 185, 129, 0.2);
+}
+
+.btn-pill-action.danger {
+    background: var(--danger);
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(239, 68, 68, 0.2);
+}
+
+.btn-pill-action:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+
+/* Stagiaire Responsive */
+@media (max-width: 768px) {
+    .pointage-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,231 @@
+/*
+   =============================================================================
+   FICHIER : pages/rh/rh.css (RH - VERSION LEGACY)
+   =============================================================================
+   CE QUE FAIT CE FICHIER :
+   - Styles pour les anciennes pages RH (dossier pages/).
+   =============================================================================
+*/
+/* ===========================
+   CSS SPÉCIFIQUE - RH
+=========================== */
+
+/* Search Group spécifique RH */
+.search-group {
+    position: relative;
+    display: flex;
+    gap: .5rem;
+}
+
+.search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: .9rem;
+    pointer-events: none;
+}
+
+.search-group .form-control {
+    padding-left: 36px !important;
+    flex: 1;
+}
+
+.search-group .btn {
+    flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+    .search-group {
+        flex-direction: column;
+    }
+    .search-group .btn {
+        width: 100%;
+    }
+}
+
+/* Boutons d'action icônes (Modifier/Supprimer) spécifique RH */
+.btn-icon-only {
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;           /* Coins légèrement arrondis comme sur l'image */
+    border: none;
+    cursor: pointer;
+    transition: all .2s;
+    margin: 0 4px;
+}
+
+/* Bouton Modifier : Fond Vert Clair, Texte Vert Foncé (Unifié avec le projet) */
+.btn-edit { 
+    background: #e8f5e9 !important; 
+    color: #2e7d32 !important; 
+}
+.btn-edit:hover { 
+    background: #c8e6c9 !important; 
+}
+
+
+/* Bouton Supprimer (btn-danger icon-only) : Fond Rose/Rouge Clair */
+.btn-icon-only.btn-danger { 
+    background: #ffebee !important; 
+    color: #e53935 !important; 
+}
+.btn-icon-only.btn-danger:hover { 
+    background: #ffcdd2 !important; 
+}
+
+
+
+/* Search & Stats Row (Ligne de Recherche et Chiffres) */
+.search-stats-row {
+    display: flex;                /* Aligne les éléments côte à côte. */
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;                  /* Espace entre la barre de recherche et les chiffres. */
+    background: var(--card);
+    padding: 1rem 1.5rem;         /* Espace à l'intérieur (haut/bas 1rem, gauche/droite 1.5rem). */
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;              /* Permet de passer à la ligne sur petit écran. */
+}
+
+.search-stats-row .search-group {
+    flex: 1;                      /* La barre de recherche prend tout l'espace disponible. */
+    min-width: 300px;
+    margin-bottom: 0 !important;
+}
+
+/* Grille des petits carrés de statistiques */
+.stat-squares {
+    display: grid;                /* Crée une grille automatique. */
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); /* S'adapte à la largeur. */
+    gap: 1.5rem;                  /* Espace entre les carrés de chiffres. */
+    margin: 1.5rem 0;
+}
+
+/* Style d'un petit carré de statistique */
+.stat-square {
+    background: #ffffff;
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid #f1f5f9;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); /* Ombre très légère. */
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-square:hover {
+    transform: translateY(-2px);  /* Le carré monte un peu quand on passe la souris. */
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+
+.stat-square .sq-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.75rem;
+    display: block;
+}
+
+.stat-square .sq-value {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+    display: block;
+}
+
+.stat-square .sq-sub {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    margin-top: 0.5rem;
+    display: block;
+}
+
+.sq-presence .sq-value { color: #16a34a; }
+.sq-presence { border-top: 4px solid #16a34a; }
+.sq-absence .sq-value { color: #dc2626; }
+.sq-absence { border-top: 4px solid #dc2626; }
+.sq-permission .sq-value { color: #2563eb; }
+.sq-permission { border-top: 4px solid #2563eb; }
+
+/* Stats Grid (utilisé dans reports.php) */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.stat-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: box-shadow .2s, transform .2s;
+}
+
+.stat-card:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+}
+
+.stat-value {
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--text);
+}
+
+.stat-label {
+    font-size: .8rem;
+    color: var(--text-muted);
+    margin-top: .2rem;
+}
+
+/* Rapport Print */
+@media print {
+    .sidebar, .topbar, .app-footer, .no-print {
+        display: none !important;
+    }
+    .main {
+        margin-left: 0 !important;
+    }
+    .card {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+    }
+    body {
+        background: #fff !important;
+    }
+    #rapport-print {
+        width: 100% !important;
+        margin: 0 !important;
+        border: 1px solid #eee !important;
+        padding: 2rem !important;
+    }
+}
+
+/* RH Responsive */
+@media (max-width: 768px) {
+    .search-stats-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .search-stats-row .search-group {
+        min-width: 100%;
+    }
+}
